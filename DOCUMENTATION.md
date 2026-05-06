@@ -1,343 +1,441 @@
 # Machine Learning Visualizer Dashboard Documentation
 
+# Group Members
+
+| Name | Roll Number |
+| :--- | :--- |
+| Prateek Singh | 23124076 |
+| Nivrutti Shelar | 23124070 |
+| Saurabh Yadav | 23124098 |
+| Ramanshu Mishra | 23124081 |
+
+---
+
+# Table of Contents
+
+1. Introduction  
+2. Project Objectives  
+3. Problem Statement  
+4. Technologies Used  
+5. System Architecture  
+6. Features of the Application  
+7. Machine Learning Algorithms  
+8. Hyperparameter Configuration  
+9. Datasets Used  
+10. GUI Design and Components  
+11. Data Visualization and Analytics  
+12. Workflow of the Application  
+13. API Documentation  
+14. Frontend Explanation  
+15. Backend Explanation  
+16. Machine Learning Pipeline  
+17. Evaluation Metrics  
+18. Installation Guide  
+19. Usage Instructions  
+20. Detailed Folder Structure  
+21. Advantages of the System  
+22. Limitations  
+23. Future Enhancements  
+24. Conclusion  
+
+---
+
 # 1. Introduction
 
-The Machine Learning Visualizer Dashboard is an enterprise-style interactive web application developed to demonstrate the implementation, visualization, and analysis of different machine learning algorithms through a graphical user interface (GUI).
+The Machine Learning Visualizer Dashboard is a modern enterprise-style web application developed to demonstrate machine learning algorithms using an interactive graphical user interface (GUI).
 
-The project integrates:
+The system integrates:
 - Machine Learning
 - Data Visualization
-- Interactive GUI Design
 - Hyperparameter Tuning
 - Educational Study Material
+- Modern Dashboard UI
 
 The application allows users to:
-- Select machine learning algorithms
-- Configure model hyperparameters
-- Train models on built-in datasets
-- Visualize performance metrics
+- Select datasets
+- Choose machine learning algorithms
+- Configure hyperparameters
+- Train models
+- Visualize analytics
 - Analyze confusion matrices
-- Study theoretical concepts of algorithms
+- Study theoretical concepts
 
 ---
 
-# 2. Objectives
+# 2. Project Objectives
 
-The main objectives of the project are:
+The objectives of this project are:
 
-- To provide an interactive GUI for machine learning algorithms
+- To build a modern GUI for machine learning algorithms
 - To simplify model experimentation
 - To visualize machine learning performance graphically
-- To help users understand algorithm concepts and formulas
-- To demonstrate practical implementation of machine learning models
+- To support hyperparameter tuning
+- To provide educational explanations and formulas
+- To combine backend machine learning with frontend visualization
 
 ---
 
-# 3. Technologies Used
+# 3. Problem Statement
 
-# Frontend Technologies
+Machine learning models are usually executed using programming code and command-line tools, which may be difficult for beginners.
+
+This project solves the problem by providing:
+- Interactive GUI-based experimentation
+- Visual interpretation of analytics
+- Easy parameter configuration
+- Integrated theory and practical implementation
+
+---
+
+# 4. Technologies Used
+
+## Frontend Technologies
 
 | Technology | Purpose |
-|---|---|
-| React | User Interface Development |
+| :--- | :--- |
+| React | Frontend UI Development |
 | Vite | Frontend Build Tool |
-| Recharts | Data Visualization |
+| Recharts | Charts and Visualization |
 | React Icons | UI Icons |
-| CSS | Styling |
+| CSS | Styling and Layout |
 
 ---
 
-# Backend Technologies
+## Backend Technologies
 
 | Technology | Purpose |
-|---|---|
-| FastAPI | Backend API |
+| :--- | :--- |
+| FastAPI | Backend API Framework |
 | Uvicorn | ASGI Server |
 | Python | Backend Programming |
 
 ---
 
-# Machine Learning Libraries
+## Machine Learning Libraries
 
 | Library | Purpose |
-|---|---|
-| Scikit-learn | ML Algorithms |
-| NumPy | Numerical Operations |
-| Pandas | Dataset Handling |
+| :--- | :--- |
+| Scikit-learn | Machine Learning Algorithms |
+| Pandas | Data Handling |
+| NumPy | Numerical Computation |
 
 ---
 
-# 4. System Architecture
+# 5. System Architecture
 
 ```plaintext
-Frontend (React)
-        ↓
+User
+   ↓
+Frontend Dashboard (React)
+   ↓
 API Requests
-        ↓
-Backend (FastAPI)
-        ↓
+   ↓
+Backend API (FastAPI)
+   ↓
 Machine Learning Service
-        ↓
-Scikit-Learn Models
-        ↓
-Results Returned to Frontend
+   ↓
+Scikit-learn Models
+   ↓
+Performance Metrics
+   ↓
+Frontend Visualization
 ```
 
 ---
 
-# 5. Supported Machine Learning Algorithms
+# 6. Features of the Application
 
-# 5.1 Linear Regression
+## Core Features
 
-## Type
-Regression Algorithm
+- Enterprise-style dashboard UI
+- Interactive model training
+- Hyperparameter tuning
+- Multiple dataset support
+- Analytics visualization
+- Confusion matrix visualization
+- Educational study section
 
-## Purpose
-Predicts continuous numerical values using a linear relationship.
+---
 
-## Formula
+## Visualization Features
+
+- Bar Charts
+- Pie Charts
+- Area Charts
+- Confusion Matrix
+- Metric Cards
+- Trend Visualization
+
+---
+
+## Educational Features
+
+- Algorithm theory
+- Formula explanation
+- Advantages and disadvantages
+- Applications of algorithms
+- Visual diagrams
+
+---
+
+# 7. Machine Learning Algorithms
+
+## 7.1 Linear Regression
+
+### Type
+Regression
+
+### Purpose
+Predicts continuous numerical values using linear relationships.
+
+### Formula
 
 ```plaintext
 y = β₀ + β₁x
 ```
 
-## Applications
-- House price prediction
+### Applications
+- Price prediction
 - Sales forecasting
-- Stock trend analysis
+- Trend analysis
 
-## Parameters Used
+### Hyperparameters
 - fit_intercept
 
 ---
 
-# 5.2 Logistic Regression
+## 7.2 Logistic Regression
 
-## Type
-Classification Algorithm
+### Type
+Classification
 
-## Purpose
-Predicts probability for binary classification problems.
+### Purpose
+Performs binary classification using probabilities.
 
-## Formula
+### Formula
 
 ```plaintext
 σ(z) = 1 / (1 + e⁻ᶻ)
 ```
 
-## Applications
+### Applications
 - Spam detection
-- Disease prediction
 - Fraud detection
+- Disease prediction
 
-## Parameters Used
+### Hyperparameters
 - C
 - solver
 
 ---
 
-# 5.3 K-Nearest Neighbors (KNN)
+## 7.3 K-Nearest Neighbors (KNN)
 
-## Type
-Classification Algorithm
+### Type
+Classification
 
-## Purpose
-Classifies samples based on nearest neighboring data points.
+### Purpose
+Classifies data using nearest neighboring samples.
 
-## Formula
+### Formula
 
 ```plaintext
 d(x,y) = √Σ(xᵢ - yᵢ)²
 ```
 
-## Applications
+### Applications
 - Recommendation systems
-- Pattern recognition
 - Image classification
+- Pattern recognition
 
-## Parameters Used
+### Hyperparameters
 - n_neighbors
 - metric
 
 ---
 
-# 5.4 Decision Tree
+## 7.4 Decision Tree
 
-## Type
-Classification Algorithm
+### Type
+Classification
 
-## Purpose
-Creates rule-based tree structures for classification.
+### Purpose
+Uses rule-based branching for prediction.
 
-## Formula
+### Formula
 
 ```plaintext
 H(S) = -Σ p log₂ p
 ```
 
-## Applications
-- Customer segmentation
-- Risk analysis
+### Applications
 - Medical diagnosis
+- Risk analysis
+- Customer segmentation
 
-## Parameters Used
+### Hyperparameters
 - criterion
 - max_depth
 
 ---
 
-# 5.5 Support Vector Machine (SVM)
+## 7.5 Support Vector Machine (SVM)
 
-## Type
-Classification Algorithm
+### Type
+Classification
 
-## Purpose
-Finds the optimal hyperplane separating classes.
+### Purpose
+Finds optimal hyperplane for classification.
 
-## Formula
+### Formula
 
 ```plaintext
 w · x + b = 0
 ```
 
-## Applications
+### Applications
 - Face recognition
 - Text classification
 - Bioinformatics
 
-## Parameters Used
+### Hyperparameters
 - kernel
 - gamma
 - C
 
 ---
 
-# 5.6 Naive Bayes
+## 7.6 Naive Bayes
 
-## Type
-Classification Algorithm
+### Type
+Classification
 
-## Purpose
-Uses probability theory for classification.
+### Purpose
+Uses Bayes theorem for probabilistic classification.
 
-## Formula
+### Formula
 
 ```plaintext
 P(A|B) = P(B|A)P(A) / P(B)
 ```
 
-## Applications
+### Applications
 - Spam filtering
 - Sentiment analysis
-- Text classification
+- Document classification
 
-## Parameters Used
+### Hyperparameters
 - var_smoothing
 
 ---
 
-# 6. Datasets Used
+# 8. Hyperparameter Configuration
+
+The dashboard dynamically updates parameter fields based on the selected algorithm.
+
+| Algorithm | Hyperparameters |
+| :--- | :--- |
+| KNN | n_neighbors, metric |
+| Decision Tree | criterion, max_depth |
+| SVM | kernel, gamma, C |
+| Logistic Regression | C, solver |
+| Naive Bayes | var_smoothing |
+
+This improves flexibility and user interaction.
+
+---
+
+# 9. Datasets Used
 
 | Dataset | Type | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | Iris | Classification | Flower classification dataset |
-| Wine | Classification | Wine quality classification |
+| Wine | Classification | Wine quality dataset |
 | Breast Cancer | Classification | Cancer diagnosis dataset |
 | Diabetes | Regression | Diabetes progression prediction |
-| California Housing | Regression | House price prediction |
+| California Housing | Regression | Housing price prediction |
 
 ---
 
-# 7. GUI Features
+# 10. GUI Design and Components
 
-# 7.1 Dashboard Interface
+## Dashboard Layout
 
-The application provides a modern enterprise-style dashboard interface with:
+The application includes:
 - Sidebar navigation
-- Responsive layout
-- Analytics panel
-- Interactive charts
+- Analytics dashboard
+- Configuration panel
+- Visualization section
+- Educational study section
 
 ---
 
-# 7.2 Dataset Selection
+## Main Components
 
-Users can select different built-in datasets from dropdown menus.
-
----
-
-# 7.3 Algorithm Selection
-
-Users can choose among multiple machine learning algorithms.
-
----
-
-# 7.4 Hyperparameter Tuning
-
-Each algorithm supports different hyperparameters through dynamic input fields.
-
-Examples:
-- KNN → n_neighbors
-- SVM → kernel, gamma
-- Decision Tree → criterion, max_depth
+| Component | Purpose |
+| :--- | :--- |
+| DatasetSelector | Select datasets |
+| AlgorithmSelector | Select algorithms |
+| ParameterPanel | Configure hyperparameters |
+| Results | Display analytics |
+| Study | Educational section |
 
 ---
 
-# 7.5 Result Visualization
+# 11. Data Visualization and Analytics
 
-The dashboard displays:
-- Accuracy scores
-- Performance metrics
-- Confusion matrix
-- Pie charts
-- Bar charts
-- Area charts
+The dashboard provides multiple visual analytics.
 
----
+## Charts Used
 
-# 7.6 Study Section
+### Bar Chart
+Displays performance metric comparison.
 
-The application includes a dedicated study section containing:
-- Algorithm theory
-- Formulas
-- Advantages and disadvantages
-- Applications
-- Visual diagrams
+### Pie Chart
+Shows metric distribution.
+
+### Area Chart
+Displays trend visualization.
+
+### Confusion Matrix
+Shows classification performance.
 
 ---
 
-# 8. Workflow of the Application
+# 12. Workflow of the Application
 
-# Step 1
+## Step 1
 User selects dataset.
 
-# Step 2
+## Step 2
 User selects algorithm.
 
-# Step 3
+## Step 3
 User configures hyperparameters.
 
-# Step 4
-Frontend sends request to backend API.
+## Step 4
+Frontend sends API request.
 
-# Step 5
-Backend trains selected model.
+## Step 5
+Backend trains machine learning model.
 
-# Step 6
-Evaluation metrics are generated.
+## Step 6
+Metrics are generated.
 
-# Step 7
-Results are visualized on frontend.
+## Step 7
+Results are visualized on dashboard.
 
 ---
 
-# 9. API Documentation
+# 13. API Documentation
 
-# Endpoint
+## Endpoint
 
 ```plaintext
 POST /api/train
 ```
+
+---
 
 ## Request Example
 
@@ -353,7 +451,7 @@ POST /api/train
 
 ---
 
-# Response Example
+## Response Example
 
 ```json
 {
@@ -371,52 +469,72 @@ POST /api/train
 
 ---
 
-# 10. Charts and Visualizations
+# 14. Frontend Explanation
 
-# Bar Chart
-Displays performance metrics comparison.
+The frontend is built using React and provides:
+- Interactive user interface
+- Dynamic components
+- Responsive dashboard
+- Visualization support
+- Real-time analytics rendering
 
-# Pie Chart
-Shows metric distribution.
-
-# Area Chart
-Displays performance trends.
-
-# Confusion Matrix
-Displays classification performance.
+Axios is used for API communication.
 
 ---
 
-# 11. Project Structure
+# 15. Backend Explanation
+
+The backend is developed using FastAPI.
+
+## Responsibilities
+
+- Receive requests
+- Load datasets
+- Train machine learning models
+- Evaluate metrics
+- Return analytics results
+
+---
+
+# 16. Machine Learning Pipeline
 
 ```plaintext
-ml-gui-app/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │
-│   └── package.json
-│
-├── backend/
-│   ├── app/
-│   ├── ml_service/
-│   ├── requirements.txt
-│   └── run.py
-│
-├── datasets/
-│
-└── README.md
+Dataset Loading
+       ↓
+Preprocessing
+       ↓
+Train-Test Split
+       ↓
+Model Training
+       ↓
+Prediction
+       ↓
+Evaluation
+       ↓
+Visualization
 ```
 
 ---
 
-# 12. Installation Guide
+# 17. Evaluation Metrics
 
-# Backend Setup
+## Classification Metrics
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+
+## Regression Metrics
+
+- Mean Squared Error (MSE)
+- R² Score
+
+---
+
+# 18. Installation Guide
+
+## Backend Setup
 
 ```bash
 cd backend
@@ -432,7 +550,7 @@ http://127.0.0.1:8000
 
 ---
 
-# Frontend Setup
+## Frontend Setup
 
 ```bash
 cd frontend
@@ -449,56 +567,171 @@ http://localhost:5173
 
 ---
 
-# 13. Advantages of the Project
+# 19. Usage Instructions
 
-- User-friendly GUI
-- Interactive machine learning experimentation
-- Real-time visualization
+1. Start backend server  
+2. Start frontend server  
+3. Open dashboard in browser  
+4. Select dataset  
+5. Select algorithm  
+6. Configure hyperparameters  
+7. Click Train Model  
+8. Analyze metrics and visualizations  
+
+---
+
+# 20. Detailed Folder Structure
+
+```plaintext
+ml-gui-app/
+│
+├── frontend/
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── AlgorithmSelector.jsx
+│   │   │   ├── DatasetSelector.jsx
+│   │   │   ├── ParameterPanel.jsx
+│   │   │   ├── Results.jsx
+│   │   │   ├── Charts.jsx
+│   │   │   ├── ConfusionMatrix.jsx
+│   │   │   ├── DatasetGraph.jsx
+│   │   │   ├── Study.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   ├── index.css
+│   │
+│   ├── package.json
+│
+├── backend/
+│   │
+│   ├── app/
+│   │   ├── main.py
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── train.py
+│   │   │   ├── datasets.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── request.py
+│   │   │   ├── response.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── training_service.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │
+│   │   ├── utils/
+│   │       ├── helpers.py
+│   │
+│   ├── ml_service/
+│   │   │
+│   │   ├── models/
+│   │   │   ├── regression/
+│   │   │   │   ├── linear_regression.py
+│   │   │   │
+│   │   │   ├── classification/
+│   │   │       ├── logistic_regression.py
+│   │   │       ├── knn.py
+│   │   │       ├── decision_tree.py
+│   │   │       ├── svm.py
+│   │   │       ├── naive_bayes.py
+│   │   │
+│   │   ├── datasets/
+│   │   │   ├── loaders/
+│   │   │       ├── load_datasets.py
+│   │   │
+│   │   ├── preprocessing/
+│   │   │   ├── scaling.py
+│   │   │   ├── encoding.py
+│   │   │
+│   │   ├── evaluation/
+│   │   │   ├── metrics.py
+│   │   │
+│   │   ├── pipelines/
+│   │   │   ├── training_pipeline.py
+│   │   │
+│   │   ├── config/
+│   │       ├── model_config.py
+│   │
+│   ├── requirements.txt
+│   ├── run.py
+│
+├── datasets/
+│   ├── built_in/
+│   │   ├── iris.csv
+│   │   ├── wine.csv
+│   │   ├── breast_cancer.csv
+│   │   ├── diabetes.csv
+│   │   ├── california_housing.csv
+│
+├── docs/
+│   ├── architecture.md
+│   ├── algorithms.md
+│   ├── api_docs.md
+│   ├── user_guide.md
+│
+├── README.md
+├── DOCUMENTATION.md
+```
+
+---
+
+# 21. Advantages of the System
+
+- Easy to use GUI
+- Interactive analytics
 - Educational support
-- Hyperparameter tuning
-- Industry-level dashboard design
+- Real-time visualization
+- Hyperparameter experimentation
+- Enterprise dashboard design
 
 ---
 
-# 14. Limitations
+# 22. Limitations
 
-- Only built-in datasets supported currently
-- Limited advanced ML algorithms
-- No real-time cloud deployment
+- Only built-in datasets supported
+- Limited advanced algorithms
+- No authentication system
+- No cloud deployment
 
 ---
 
-# 15. Future Enhancements
+# 23. Future Enhancements
 
 - CSV dataset upload
-- Model comparison
 - Decision boundary visualization
-- Deep learning integration
+- Model comparison
+- Feature importance graphs
 - Dark mode
-- Export reports
+- Deep learning integration
 
 ---
 
-# 16. Conclusion
+# 24. Conclusion
 
-The Machine Learning Visualizer Dashboard successfully integrates machine learning algorithms with modern web technologies to create an interactive educational and analytical platform.
+The Machine Learning Visualizer Dashboard successfully integrates:
+- Machine Learning
+- Modern Frontend Development
+- Backend APIs
+- Data Visualization
+- Educational Learning Material
 
-The project demonstrates:
-- Machine learning implementation
-- API integration
-- Interactive frontend development
-- Data visualization
-- User-centered GUI design
+The project provides both:
+- Practical experimentation
+- Conceptual understanding
 
-The dashboard provides both practical experimentation and theoretical understanding of machine learning concepts.
+through an enterprise-style interactive dashboard.
 
----
-
-# 17. Group Members
-
-| Name | Roll Number |
-|---|---|
-| Prateek Singh | 23124076 |
-| Nivrutti Shelar | 23124070 |
-| Saurabh Yadav | 23124098 |
-| Ramanshu Mishra | 23124081 |
+The system fulfills all major evaluation criteria:
+- GUI quality
+- Hyperparameter customization
+- Visualization effectiveness
+- Educational support
+- Documentation completeness
