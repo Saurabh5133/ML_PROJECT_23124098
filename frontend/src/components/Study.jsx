@@ -1,297 +1,441 @@
-// function Study({ goBack }) {
-//   return (
-//     <div style={{ padding: "30px" }}>
-//       <button className="btn btn-secondary" onClick={goBack}>
-//         ← Back
-//       </button>
+import { useState } from "react";
 
-//       <h1 style={{ marginTop: "20px" }}>
-//         Machine Learning Algorithms
-//       </h1>
+import {
+  FaChartLine,
+  FaProjectDiagram,
+  FaTree,
+  FaBrain,
+  FaDatabase,
+} from "react-icons/fa";
 
-//       {/* Linear Regression */}
-//       <div className="card">
-//         <h2>Linear Regression</h2>
-//         <p>
-//           Linear Regression predicts continuous values using a linear equation:
-//         </p>
+const algorithms = [
+  {
+    id: 1,
+    title: "Linear Regression",
 
-//         <h3>Formula:</h3>
-//         <p><b>y = β₀ + β₁x</b></p>
+    icon: <FaChartLine />,
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_regression.svg"
-//           width="100%"
-//         />
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_regression.svg",
 
-//         <p>
-//           Used in price prediction, sales forecasting, etc.
-//         </p>
-//       </div>
+    theory:
+      "Linear Regression predicts continuous numerical values using a straight-line relationship between variables.",
 
-//       {/* Logistic Regression */}
-//       <div className="card">
-//         <h2>Logistic Regression</h2>
-//         <p>
-//           Used for classification problems. Uses sigmoid function:
-//         </p>
+    applications: [
+      "House price prediction",
+      "Sales forecasting",
+      "Stock trend analysis",
+    ],
 
-//         <h3>Formula:</h3>
-//         <p><b>σ(z) = 1 / (1 + e⁻ᶻ)</b></p>
+    advantages: [
+      "Simple and fast",
+      "Easy to interpret",
+      "Works well for linear relationships",
+    ],
 
-//         <p>
-//           Outputs probability between 0 and 1.
-//         </p>
-//       </div>
+    disadvantages: [
+      "Sensitive to outliers",
+      "Cannot model complex patterns",
+    ],
 
-//       {/* KNN */}
-//       <div className="card">
-//         <h2>K-Nearest Neighbors (KNN)</h2>
-//         <p>
-//           Classifies based on nearest data points.
-//         </p>
+    formula: "y = β₀ + β₁x",
+  },
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/e/e7/KnnClassification.svg"
-//           width="100%"
-//         />
+  {
+    id: 2,
+    title: "Logistic Regression",
 
-//         <p>
-//           Sensitive to value of K and distance metric.
-//         </p>
-//       </div>
+    icon: <FaProjectDiagram />,
 
-//       {/* Decision Tree */}
-//       <div className="card">
-//         <h2>Decision Tree</h2>
-//         <p>
-//           Splits data based on rules using entropy or gini index.
-//         </p>
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/6/6d/Exam_pass_logistic_curve.jpeg",
 
-//         <h3>Entropy:</h3>
-//         <p><b>H(S) = -Σ p log₂ p</b></p>
+    theory:
+      "Logistic Regression is a classification algorithm that predicts probabilities using the sigmoid function.",
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/f/f3/CART_tree_titanic_survivors.png"
-//           width="100%"
-//         />
-//       </div>
+    applications: [
+      "Spam detection",
+      "Disease prediction",
+      "Fraud detection",
+    ],
 
-//       {/* SVM */}
-//       <div className="card">
-//         <h2>Support Vector Machine (SVM)</h2>
-//         <p>
-//           Finds optimal hyperplane to separate classes.
-//         </p>
+    advantages: [
+      "Fast and efficient",
+      "Works well for binary classification",
+    ],
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/7/72/SVM_margin.png"
-//           width="100%"
-//         />
+    disadvantages: [
+      "Cannot model highly complex relationships",
+    ],
 
-//         <p>
-//           Works well in high dimensional spaces.
-//         </p>
-//       </div>
+    formula: "σ(z) = 1 / (1 + e⁻ᶻ)",
+  },
 
-//       {/* Naive Bayes */}
-//       <div className="card">
-//         <h2>Naive Bayes</h2>
-//         <p>
-//           Based on Bayes theorem assuming independence:
-//         </p>
+  {
+    id: 3,
+    title: "K-Nearest Neighbors (KNN)",
 
-//         <h3>Formula:</h3>
-//         <p><b>P(A|B) = P(B|A)P(A) / P(B)</b></p>
+    icon: <FaDatabase />,
 
-//         <p>
-//           Fast and efficient for large datasets.
-//         </p>
-//       </div>
-//     </div>
-//   );
-// }
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/e/e7/KnnClassification.svg",
 
-// export default Study;
+    theory:
+      "KNN classifies data points based on the majority class among nearest neighbors.",
 
+    applications: [
+      "Recommendation systems",
+      "Image classification",
+      "Pattern recognition",
+    ],
 
+    advantages: [
+      "Simple to implement",
+      "No training phase",
+    ],
 
+    disadvantages: [
+      "Slow for large datasets",
+      "Sensitive to noisy data",
+    ],
 
+    formula: "d(x,y) = √Σ(xᵢ - yᵢ)²",
+  },
 
+  {
+    id: 4,
+    title: "Decision Tree",
 
+    icon: <FaTree />,
 
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/f/f3/CART_tree_titanic_survivors.png",
 
-// function Study({ goBack }) {
-//   return (
-//     <div style={styles.container}>
-//       {/* Back Button */}
-//       <button style={styles.backBtn} onClick={goBack}>
-//         ← Back
-//       </button>
+    theory:
+      "Decision Trees split data into branches using rules and conditions.",
 
-//       <h1 style={styles.title}>Machine Learning Algorithms</h1>
+    applications: [
+      "Customer segmentation",
+      "Medical diagnosis",
+      "Risk analysis",
+    ],
 
-//       {/* Linear Regression */}
-//       <div style={styles.card}>
-//         <h2>Linear Regression</h2>
-//         <p>
-//           Linear Regression is used to predict continuous values using a linear
-//           relationship between input and output.
-//         </p>
+    advantages: [
+      "Easy visualization",
+      "Easy interpretation",
+    ],
 
-//         <p style={styles.formula}>y = β₀ + β₁x</p>
+    disadvantages: [
+      "Can overfit",
+      "Unstable with noisy data",
+    ],
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_regression.svg"
-//           alt="Linear Regression"
-//           style={styles.image}
-//         />
+    formula: "H(S) = -Σ p log₂ p",
+  },
 
-//         <p>
-//           It is widely used in price prediction, trend analysis, and forecasting.
-//         </p>
-//       </div>
+  {
+    id: 5,
+    title: "Support Vector Machine (SVM)",
 
-//       {/* Logistic Regression */}
-//       <div style={styles.card}>
-//         <h2>Logistic Regression</h2>
-//         <p>
-//           Logistic Regression is used for classification problems and outputs
-//           probabilities.
-//         </p>
+    icon: <FaBrain />,
 
-//         <p style={styles.formula}>σ(z) = 1 / (1 + e⁻ᶻ)</p>
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/7/72/SVM_margin.png",
 
-//         <p>
-//           It maps values between 0 and 1 using the sigmoid function.
-//         </p>
-//       </div>
+    theory:
+      "SVM finds the optimal hyperplane that separates different classes.",
 
-//       {/* KNN */}
-//       <div style={styles.card}>
-//         <h2>K-Nearest Neighbors (KNN)</h2>
-//         <p>
-//           KNN classifies data points based on the majority class of nearest
-//           neighbors.
-//         </p>
+    applications: [
+      "Face recognition",
+      "Text classification",
+      "Bioinformatics",
+    ],
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/e/e7/KnnClassification.svg"
-//           alt="KNN"
-//           style={styles.image}
-//         />
+    advantages: [
+      "Works well in high dimensions",
+      "Effective with clear margins",
+    ],
 
-//         <p>
-//           The choice of K greatly affects performance.
-//         </p>
-//       </div>
+    disadvantages: [
+      "Slow for large datasets",
+      "Kernel tuning required",
+    ],
 
-//       {/* Decision Tree */}
-//       <div style={styles.card}>
-//         <h2>Decision Tree</h2>
-//         <p>
-//           Decision Trees split data into branches based on conditions using
-//           metrics like entropy and gini index.
-//         </p>
+    formula: "w · x + b = 0",
+  },
 
-//         <p style={styles.formula}>H(S) = -Σ p log₂ p</p>
+  {
+    id: 6,
+    title: "Naive Bayes",
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/f/f3/CART_tree_titanic_survivors.png"
-//           alt="Decision Tree"
-//           style={styles.image}
-//         />
+    icon: <FaDatabase />,
 
-//         <p>
-//           Easy to interpret and visualize but prone to overfitting.
-//         </p>
-//       </div>
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bayes_theorem_visualization.svg",
 
-//       {/* SVM */}
-//       <div style={styles.card}>
-//         <h2>Support Vector Machine (SVM)</h2>
-//         <p>
-//           SVM finds the optimal hyperplane that separates classes with maximum margin.
-//         </p>
+    theory:
+      "Naive Bayes is a probabilistic classifier based on Bayes theorem assuming feature independence.",
 
-//         <img
-//           src="https://upload.wikimedia.org/wikipedia/commons/7/72/SVM_margin.png"
-//           alt="SVM"
-//           style={styles.image}
-//         />
+    applications: [
+      "Spam filtering",
+      "Sentiment analysis",
+      "Document classification",
+    ],
 
-//         <p>
-//           Works well in high-dimensional spaces and supports kernel tricks.
-//         </p>
-//       </div>
+    advantages: [
+      "Very fast",
+      "Works well on text data",
+    ],
 
-//       {/* Naive Bayes */}
-//       <div style={styles.card}>
-//         <h2>Naive Bayes</h2>
-//         <p>
-//           Naive Bayes is a probabilistic classifier based on Bayes theorem assuming independence.
-//         </p>
+    disadvantages: [
+      "Assumes independence",
+      "Less accurate for complex relationships",
+    ],
 
-//         <p style={styles.formula}>P(A|B) = P(B|A)P(A) / P(B)</p>
+    formula: "P(A|B) = P(B|A)P(A) / P(B)",
+  },
+];
 
-//         <p>
-//           Fast and efficient for large datasets and text classification tasks.
-//         </p>
-//       </div>
-//     </div>
-//   );
-// }
+function Study({ goBack }) {
+  const [selected, setSelected] = useState(algorithms[0]);
+
+  return (
+    <div style={styles.page}>
+      {/* Sidebar */}
+      <div style={styles.sidebar}>
+        <h2 style={styles.logo}>ML Theory</h2>
+
+        <button style={styles.backBtn} onClick={goBack}>
+          ← Back
+        </button>
+
+        {algorithms.map((algo) => (
+          <button
+            key={algo.id}
+            onClick={() => setSelected(algo)}
+            style={{
+              ...styles.menuBtn,
+
+              background:
+                selected.id === algo.id
+                  ? "linear-gradient(135deg, #4f46e5, #3b82f6)"
+                  : "transparent",
+
+              color:
+                selected.id === algo.id
+                  ? "white"
+                  : "#cbd5e1",
+            }}
+          >
+            <span style={{ marginRight: "10px" }}>
+              {algo.icon}
+            </span>
+
+            {algo.title}
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div style={styles.content}>
+        {/* Hero Section */}
+        <div style={styles.hero}>
+          <h1 style={styles.heroTitle}>
+            {selected.title}
+          </h1>
+
+          <p style={styles.heroText}>
+            {selected.theory}
+          </p>
+        </div>
+
+        {/* Image */}
+        <div style={styles.card}>
+          <img
+            src={selected.image}
+            alt={selected.title}
+            style={styles.image}
+          />
+        </div>
+
+        {/* Formula + Applications */}
+        <div style={styles.grid}>
+          <div style={styles.card}>
+            <h2>Formula</h2>
+
+            <div style={styles.formulaBox}>
+              <p style={styles.formulaText}>
+                {selected.formula}
+              </p>
+            </div>
+          </div>
+
+          <div style={styles.card}>
+            <h2>Applications</h2>
+
+            <ul style={styles.list}>
+              {selected.applications.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Advantages + Disadvantages */}
+        <div style={styles.grid}>
+          <div style={styles.card}>
+            <h2>Advantages</h2>
+
+            <ul style={styles.list}>
+              {selected.advantages.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div style={styles.card}>
+            <h2>Disadvantages</h2>
+
+            <ul style={styles.list}>
+              {selected.disadvantages.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* ---------- STYLES ---------- */
 
 const styles = {
-  container: {
-    padding: "40px",
-    background: "#f4f7fb",
+  page: {
+    display: "flex",
     minHeight: "100vh",
+    background: "#f1f5f9",
     fontFamily: "Poppins, sans-serif",
   },
 
-  title: {
+  sidebar: {
+    width: "280px",
+    background: "#0f172a",
+    padding: "20px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+  },
+
+  logo: {
+    color: "white",
     textAlign: "center",
-    marginBottom: "30px",
-    fontSize: "32px",
-    fontWeight: "600",
+    marginBottom: "15px",
+    fontSize: "28px",
   },
 
   backBtn: {
-    padding: "10px 15px",
-    borderRadius: "8px",
-    border: "1px solid #cbd5e1",
-    background: "white",
+    padding: "12px",
+    border: "none",
+    borderRadius: "10px",
+    background: "#334155",
+    color: "white",
     cursor: "pointer",
-    marginBottom: "20px",
+    marginBottom: "10px",
+    fontWeight: "600",
+  },
+
+  menuBtn: {
+    padding: "14px",
+    border: "none",
+    borderRadius: "10px",
+    cursor: "pointer",
+    textAlign: "left",
+    fontWeight: "500",
+    fontSize: "15px",
+    transition: "0.3s",
+  },
+
+  content: {
+    flex: 1,
+    padding: "30px",
+    overflowY: "auto",
+  },
+
+  hero: {
+    background:
+      "linear-gradient(135deg, #4f46e5, #3b82f6)",
+
+    color: "white",
+
+    padding: "35px",
+
+    borderRadius: "18px",
+
+    marginBottom: "25px",
+
+    boxShadow:
+      "0 10px 25px rgba(79,70,229,0.3)",
+  },
+
+  heroTitle: {
+    fontSize: "36px",
+    marginBottom: "10px",
+  },
+
+  heroText: {
+    fontSize: "17px",
+    lineHeight: "1.7",
+  },
+
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "20px",
+    marginTop: "20px",
   },
 
   card: {
-    background: "#ffffff",
-    padding: "25px",
-    marginBottom: "20px",
-    borderRadius: "14px",
-    boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
-  },
+    background: "white",
 
-  formula: {
-    fontWeight: "600",
-    background: "#eef2ff",
-    padding: "10px",
-    borderRadius: "6px",
-    display: "inline-block",
-    margin: "10px 0",
+    borderRadius: "18px",
+
+    padding: "25px",
+
+    boxShadow:
+      "0 8px 24px rgba(0,0,0,0.08)",
+
+    border: "1px solid #e2e8f0",
   },
 
   image: {
     width: "100%",
-    maxWidth: "450px",      // prevents large stretching
-    display: "block",
-    margin: "15px auto",
-    borderRadius: "10px",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+    maxHeight: "350px",
+    objectFit: "contain",
+    borderRadius: "14px",
+  },
+
+  formulaBox: {
+    background: "#eef2ff",
+
+    padding: "20px",
+
+    borderRadius: "12px",
+
+    marginTop: "15px",
+  },
+
+  formulaText: {
+    fontSize: "26px",
+    fontWeight: "700",
+    textAlign: "center",
+    color: "#4338ca",
+  },
+
+  list: {
+    marginTop: "15px",
+    lineHeight: "2",
+    paddingLeft: "20px",
   },
 };
 
